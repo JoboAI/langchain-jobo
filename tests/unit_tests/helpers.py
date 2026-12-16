@@ -212,9 +212,8 @@ NOT_IN_SANDBOX = {
     "status": 404,
     "code": "not_available_in_sandbox",
     "detail": (
-        "Sandbox keys (jbe_test_…) serve job search, job and company lookups, "
-        "Auto Apply applications, and reading mailboxes. Use a live key for "
-        "every other endpoint."
+        "Sandbox keys (jbe_test_…) serve job search, job lookups and company lookups. "
+        "Use a live key for every other endpoint."
     ),
     "instance": "/api/connectors/companies/suggest",
 }
