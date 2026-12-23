@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **`company_is_agency`** on `jobo_job_search`, `JoboRetriever`: `False` leaves out jobs posted by recruitment and
+  staffing agencies, `True` returns only theirs.
+
 ## 0.2.0
 
 ### Added

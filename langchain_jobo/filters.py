@@ -307,6 +307,13 @@ class SearchFilterFields(BaseModel):
             "Leave out companies with any of these business models, e.g. agency."
         ),
     )
+    company_is_agency: bool | None = Field(
+        default=None,
+        description=(
+            "false leaves out jobs posted by recruitment and staffing agencies; "
+            "true returns only theirs. Omit for all jobs."
+        ),
+    )
     job_categories: NameList = Field(
         default=None,
         description=(
@@ -580,6 +587,9 @@ def build_search_body(
             pair["exclude"] = list(exclude)
         if pair:
             body[field] = pair
+
+    if filters.company_is_agency is not None:
+        body["company_is_agency"] = filters.company_is_agency
 
     salary: dict[str, int] = {}
     if filters.min_salary_usd:
@@ -898,6 +908,7 @@ class JoboSearchFiltersDict(TypedDict, total=False):
     exclude_industries: list[str] | None
     company_categories: list[CompanyCategory] | None
     exclude_company_categories: list[CompanyCategory] | None
+    company_is_agency: bool | None
     job_categories: list[str] | None
     exclude_job_categories: list[str] | None
     job_subcategories: list[str] | None

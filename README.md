@@ -107,7 +107,7 @@ message.artifact["usage"]  # e.g. {"credits_deducted": 15, "credits_balance": 49
 Arguments, in the order the model is shown them: `query`, `location`, `sources`, `companies`,
 `exclude_companies`, `work_model`, `employment_type`, `experience_level`, `language`, `skills`,
 `exclude_skills`, `industries`, `exclude_industries`, `company_categories`, `exclude_company_categories`,
-`job_categories`, `exclude_job_categories`, `job_subcategories`, `exclude_job_subcategories`,
+`company_is_agency`, `job_categories`, `exclude_job_categories`, `job_subcategories`, `exclude_job_subcategories`,
 `occupation_ids`, `exclude_occupation_ids`, `min_salary_usd`, `max_salary_usd`, `posted_after`,
 `posted_before`, `discovered_after`, `discovered_before`, `search_description`, `sort`, `page` and
 `page_size`.
