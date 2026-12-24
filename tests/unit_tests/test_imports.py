@@ -100,4 +100,4 @@ def test_every_filter_model_has_a_dict_spelling() -> None:
 
 
 def test_version_is_a_release_string() -> None:
-    assert langchain_jobo.__version__ == "0.2.0"
+    assert langchain_jobo.__version__ == "0.3.0"
