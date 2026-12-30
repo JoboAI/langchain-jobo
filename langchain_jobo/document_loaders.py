@@ -275,7 +275,7 @@ class JoboFeedLoader(BaseLoader):
 
         Raises:
             JoboConfigurationError: No API key was passed or found, or the key
-                is a sandbox key, which the feed does not serve.
+                is a retired sandbox key.
             ValueError: `max_jobs` or `batch_size` is out of range.
             pydantic.ValidationError: `filters` has an unknown key or value.
         """
@@ -487,7 +487,7 @@ def iter_expired_job_ids(
 
     Raises:
         JoboConfigurationError: No API key was passed or found, or the key is
-            a sandbox key, which this endpoint does not serve.
+            a retired sandbox key.
         ValueError: `batch_size` is out of range.
     """
     _check_expired_batch_size(batch_size)
@@ -526,7 +526,7 @@ def aiter_expired_job_ids(
 
     Raises:
         JoboConfigurationError: No API key was passed or found, or the key is
-            a sandbox key, which this endpoint does not serve.
+            a retired sandbox key.
         ValueError: `batch_size` is out of range.
     """
     _check_expired_batch_size(batch_size)

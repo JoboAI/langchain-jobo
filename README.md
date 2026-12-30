@@ -45,18 +45,7 @@ A missing or blank key is an error when the component is built, not on its first
 
 ### Sandbox keys
 
-A sandbox key (`jbe_test_...`) is free and returns fictional jobs in the real response shape. The sandbox
-serves job search and job lookups, and nothing else this package calls:
-
-| Component | With a sandbox key |
-| --- | --- |
-| `JoboSearchTool`, `JoboJobDetailsTool`, `JoboRetriever` | Work |
-| `JoboCompanySearchTool`, `JoboFilterValuesTool`, `JoboLocationSearchTool` | The sandbox answers `404 not_available_in_sandbox`. The tool does not raise: it tells the model the lookup is unavailable and what to do instead, so an agent run carries on |
-| `JoboHiringSignalsTool` | The sandbox answers `404 not_available_in_sandbox`. The tool does not raise: it tells the model that hiring signals need a live key and not to call it again |
-| `JoboFeedLoader`, `iter_expired_job_ids()` | Refused when it is built or called, with `JoboConfigurationError` |
-
-So `get_jobo_tools()` is safe to use with a sandbox key. `get_jobo_tools(include_lookups=False)` leaves the
-three lookups out. See the [sandbox docs](https://jobo.world/docs/sandbox).
+Sandbox keys (`jbe_test_...`) have been retired and are refused with `401`. Use a live key (`jbe_live_...`).
 
 ## Tools
 
@@ -445,7 +434,7 @@ if loader.has_more:
 
 `max_jobs` is required and has no default, because the feed streams every matching job and bills each one
 that is new to you. Pass a number, or `max_jobs=None` to opt in to reading the whole feed. The loader needs
-a live key: a sandbox key is refused when the loader is built.
+a live key: a retired sandbox key is refused when the loader is built.
 
 - **Whole batches only.** The loader never requests more jobs than `max_jobs` allows, so nothing is
   delivered and billed beyond the budget. It plans equal batches of at most `batch_size` (default and
@@ -613,12 +602,12 @@ a `403` (stop: `account_key_required` means the key belongs to no account), a `4
 
 | Exception | Status | Notes |
 | --- | --- | --- |
-| `JoboConfigurationError` | | Raised when a component is built: no API key, or a sandbox key given to `JoboFeedLoader` or `iter_expired_job_ids()` |
+| `JoboConfigurationError` | | Raised when a component is built: no API key, or a retired sandbox key given to `JoboFeedLoader` or `iter_expired_job_ids()` |
 | `JoboValidationError` | 400 | `errors` holds the API's per-field messages, which are also in the exception message. Includes `invalid_cursor` on the feed |
 | `JoboAuthenticationError` | 401 | Missing, invalid or expired key |
 | `JoboInsufficientCreditsError` | 402 | `credits_required`, `credits_balance`, `top_up_url`, `upgrade_url` |
 | `JoboPermissionError` | 403 | |
-| `JoboNotFoundError` | 404 | Unknown id, or `not_available_in_sandbox` (`error.not_available_in_sandbox`) |
+| `JoboNotFoundError` | 404 | Unknown id |
 | `JoboConflictError` | 409 | |
 | `JoboFeedCursorRestartRequiredError` | 409 | Discard the cursor and start a new scan; `replacement_request` |
 | `JoboRateLimitError` | 429 | `retry_after`; the message says how many seconds to wait |

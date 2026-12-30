@@ -64,7 +64,7 @@ USER_AGENT = f"langchain-jobo/{__version__}"
 
 API_KEY_ENV = "JOBO_API_KEY"
 API_KEYS_URL = "https://enterprise.jobo.world/api-keys"
-#: Keys with this prefix are answered from the sandbox's fictional data.
+#: Sandbox keys, which have been retired: the API refuses them with a 401.
 SANDBOX_KEY_PREFIX = "jbe_test_"
 MISSING_KEY_MESSAGE = (
     f"A Jobo API key is required. Pass api_key=... or set the {API_KEY_ENV} "
@@ -137,7 +137,7 @@ def resolve_api_key(api_key: SecretStr | str | None = None) -> SecretStr:
 
 
 def is_sandbox_key(api_key: SecretStr | str) -> bool:
-    """Whether the key is a sandbox key (`jbe_test_...`)."""
+    """Whether the key is a sandbox key (`jbe_test_...`), a kind since retired."""
     value = (
         api_key.get_secret_value() if isinstance(api_key, SecretStr) else str(api_key)
     )
@@ -145,7 +145,7 @@ def is_sandbox_key(api_key: SecretStr | str) -> bool:
 
 
 def require_live_key(api_key: SecretStr | str, component: str, serves: str) -> None:
-    """Refuse a sandbox key for a component the sandbox does not serve.
+    """Refuse a retired sandbox key before any request is made.
 
     Args:
         api_key: The resolved key.
@@ -157,9 +157,9 @@ def require_live_key(api_key: SecretStr | str, component: str, serves: str) -> N
     """
     if is_sandbox_key(api_key):
         msg = (
-            f"{component} needs a live API key (jbe_live_...). Sandbox keys "
-            f"({SANDBOX_KEY_PREFIX}...) serve job search and job lookups only, "
-            f"not {serves}. Create a live key at {API_KEYS_URL}"
+            f"{component} needs a live API key (jbe_live_...) to read "
+            f"{serves}. Sandbox keys ({SANDBOX_KEY_PREFIX}...) have been "
+            f"retired. Create a live key at {API_KEYS_URL}"
         )
         raise JoboConfigurationError(msg)
 

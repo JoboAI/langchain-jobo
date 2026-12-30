@@ -304,7 +304,7 @@ def test_sandbox_key_is_refused_when_the_loader_is_built(
         JoboFeedLoader(max_jobs=1, api_key=SANDBOX_KEY, http_client=api.client)
 
     assert str(caught.value).startswith("JoboFeedLoader needs a live API key")
-    assert "not the job feed" in str(caught.value)
+    assert "to read the job feed" in str(caught.value)
     assert SANDBOX_KEY not in str(caught.value)
     assert api.requests == []
 
